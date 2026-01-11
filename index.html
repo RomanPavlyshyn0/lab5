@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>CRUD JavaScript App - View Page</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Product Management System</h1>
+            <p>View, Search, Sort and Calculate Product Data</p>
+            <a href="create.html" class="btn btn-create">Add New Product</a>
+        </header>
+
+        <div class="controls">
+            <div class="search-section">
+                <label for="searchInput">Search Products:</label>
+                <div> 
+                    <input type="text" id="searchInput" placeholder="Search by name, category..." />
+                    <button id="clearSearch">Clear</button>
+                </div>
+            </div>
+
+            <div class="sort-section">
+                <label for="sortSelect">Sort by:</label>
+                <select id="sortSelect">
+                    <option value="name">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                    <option value="price">Price (Low to High)</option>
+                    <option value="price-desc">Price (High to Low)</option>
+                    <option value="quantity">Quantity (Low to High)</option>
+                    <option value="quantity-desc">Quantity (High to Low)</option>
+                    <option value="date">Date (Oldest First)</option>
+                    <option value="date-desc">Date (Newest First)</option>
+                </select>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-item">
+                    <span class="stat-label">Total Products:</span>
+                    <span id="totalCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Value:</span>
+                    <span id="totalValue">$0.00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Quantity:</span>
+                    <span id="totalQuantity">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="products-container">
+            <div id="productsGrid" class="products-grid">
+                </div>
+            <div id="noResults" class="no-results" style="display: none;">
+                <p>No products found matching your search criteria.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="./api.js"></script>
+    <script src="./script.js"></script>
+</body>
+
+</html>
